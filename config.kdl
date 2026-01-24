@@ -136,8 +136,8 @@ keybinds clear-defaults=true {
     shared_except "normal" {
         bind "Alt h" { MoveFocus "left"; }
         bind "Alt l" { MoveFocus "right"; }
-        bind "Alt j" { MoveFocus "up"; }
-        bind "Alt k" { MoveFocus "down"; }
+        bind "Alt j" { MoveFocus "down"; }
+        bind "Alt k" { MoveFocus "up"; }
         bind "Alt ." { GoToNextTab; }
         bind "Alt ," { GoToPreviousTab; }
         bind "Ctrl q" { Quit; }
@@ -373,7 +373,9 @@ default_mode "locked"
 // copy_command "wl-copy"                    // wayland
 // copy_command "pbcopy"                     // osx
 // 
-// copy_command "pbcopy"
+// Using wl-copy for local WSL clipboard
+// OSC 52 will be used by default for SSH sessions (when this is commented out)
+copy_command "wl-copy"
  
 // Choose the destination for copied text
 // Allows using the primary selection buffer (on x11/wayland) instead of the system clipboard.
